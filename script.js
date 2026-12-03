@@ -63,19 +63,10 @@ grafico = new Chart(contexto, {
 
             label: "Temperatura °C",
 
-            data: [
-                76,
-                78,
-                80,
-                79,
-                82,
-                82
-            ],
+            data: [76, 78, 80, 79, 82, 82],
 
             borderWidth: 3,
-
             tension: 0.4,
-
             fill: false
 
         }]
@@ -93,11 +84,9 @@ grafico = new Chart(contexto, {
         },
 
         scales: {
-
             y: {
                 beginAtZero: false
             }
-
         }
 
     }
@@ -135,8 +124,6 @@ function simularMonitoramento() {
 
     atualizarGrafico();
 
-    verificarTemperatura();
-
 }
 
 
@@ -173,71 +160,61 @@ function atualizarTela() {
     document.getElementById("horasRestantes").innerText =
         restante + " horas";
 
+    verificarTemperatura();
 }
 
 
 /* =========================================
    VERIFICAR TEMPERATURA
-   ATUALIZA DASHBOARD E SENSORES
+   DASHBOARD E PÁGINA SENSORES
 ========================================= */
 
 function verificarTemperatura() {
 
     const alerta = document.getElementById("alerta");
-
     const tempStatus = document.getElementById("tempStatus");
-
     const statusTexto = document.getElementById("statusTexto");
-
     const statusBolinha = document.getElementById("statusBolinha");
 
-    // Localiza o cartão de temperatura na página Sensores
-    const sensores = document.querySelectorAll(".sensor");
+    const temperaturaAlta = temperatura >= 100;
 
-    if (sensores.length > 0) {
+    // Atualiza o valor do cartão de sensores
+    const sensorTemperatura =
+        document.getElementById("sensorTemperatura");
 
-        const valorTemperatura =
-            sensores[0].querySelector("strong");
-
-        const statusTemperatura =
-            sensores[0].querySelector("small");
-
-        if (valorTemperatura) {
-            valorTemperatura.textContent =
-                temperatura + " °C";
-        }
-
-        if (statusTemperatura) {
-
-            if (temperatura >= 100) {
-
-                statusTemperatura.textContent = "Atenção";
-
-                statusTemperatura.style.color = "#c93636";
-
-                if (valorTemperatura) {
-                    valorTemperatura.style.color = "#c93636";
-                }
-
-            } else {
-
-                statusTemperatura.textContent = "Normal";
-
-                statusTemperatura.style.color = "#4e9b57";
-
-                if (valorTemperatura) {
-                    valorTemperatura.style.color = "";
-                }
-
-            }
-        }
+    if (sensorTemperatura) {
+        sensorTemperatura.textContent = temperatura + " °C";
     }
 
-    // Verifica o alerta do Dashboard
-    if (temperatura >= 100) {
+    // Procura o cartão pelo título Temperatura do motor
+    document.querySelectorAll(".sensor").forEach(function(card) {
+
+        if (card.textContent.toLowerCase().includes("temperatura")) {
+
+            const valor = card.querySelector("strong");
+            const status = card.querySelector("small");
+
+            if (valor) {
+                valor.textContent = temperatura + " °C";
+                valor.style.color = temperaturaAlta ? "#c93636" : "";
+            }
+
+            if (status) {
+                status.textContent = temperaturaAlta
+                    ? "Temperatura alta"
+                    : "Normal";
+
+                status.style.color = temperaturaAlta
+                    ? "#c93636"
+                    : "#4e9b57";
+            }
+        }
+    });
+
+    // Atualiza o Dashboard
+    if (temperaturaAlta) {
 
         if (alerta) {
-
             alerta.className = "alerta perigo";
 
             alerta.innerHTML = `
@@ -265,7 +242,6 @@ function verificarTemperatura() {
     } else {
 
         if (alerta) {
-
             alerta.className = "alerta normal";
 
             alerta.innerHTML = `
@@ -288,9 +264,7 @@ function verificarTemperatura() {
         if (statusBolinha) {
             statusBolinha.style.color = "#39a852";
         }
-
     }
-
 }
 
 
@@ -314,7 +288,6 @@ function atualizarGrafico() {
     if (grafico.data.labels.length > 8) {
 
         grafico.data.labels.shift();
-
         grafico.data.datasets[0].data.shift();
 
     }
@@ -365,22 +338,15 @@ function registrarManutencao() {
    INICIALIZAÇÃO
 ========================================= */
 
-// Atualiza os valores e verifica a temperatura
-// assim que o site é aberto.
-
 atualizarTela();
-
-verificarTemperatura();
 
 
 /* =========================================
    ATUALIZAÇÃO AUTOMÁTICA
 ========================================= */
 
-// A simulação continua atualizando a cada 10 segundos.
-
 setInterval(function() {
 
     simularMonitoramento();
 
-}, 10000);
+}, 300 );
