@@ -349,4 +349,4 @@ setInterval(function() {
 
     simularMonitoramento();
 
-}, 300 );
+}, 10);
