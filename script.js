@@ -4,14 +4,12 @@
    Sistema de monitoramento de trator
 ========================================= */
 
-
 let temperatura = 82;
 let horimetro = 1248;
 let combustivel = 68;
 let rpm = 1800;
 
 let grafico;
-
 
 /* =========================================
    TROCAR PÁGINAS
@@ -27,7 +25,6 @@ function mostrarPagina(pagina, botao) {
 
     document.getElementById(pagina).classList.remove("escondida");
 
-
     const botoes = document.querySelectorAll(".menu-btn");
 
     botoes.forEach(function(item) {
@@ -37,7 +34,6 @@ function mostrarPagina(pagina, botao) {
     botao.classList.add("active");
 }
 
-
 /* =========================================
    GRÁFICO
 ========================================= */
@@ -45,7 +41,6 @@ function mostrarPagina(pagina, botao) {
 const contexto = document
     .getElementById("graficoTemperatura")
     .getContext("2d");
-
 
 grafico = new Chart(contexto, {
 
@@ -107,7 +102,6 @@ grafico = new Chart(contexto, {
 
 });
 
-
 /* =========================================
    SIMULAR MONITORAMENTO
 ========================================= */
@@ -124,7 +118,6 @@ function simularMonitoramento() {
         temperatura = 108;
     }
 
-
     horimetro += 1;
 
     combustivel -= 1;
@@ -133,9 +126,7 @@ function simularMonitoramento() {
         combustivel = 0;
     }
 
-
     rpm = 1700 + Math.floor(Math.random() * 400);
-
 
     atualizarTela();
 
@@ -144,7 +135,6 @@ function simularMonitoramento() {
     verificarTemperatura();
 
 }
-
 
 /* =========================================
    ATUALIZAR TELA
@@ -157,22 +147,17 @@ function atualizarTela() {
     document.getElementById("sensorTemperatura").innerText =
         temperatura + " °C";
 
-
     document.getElementById("horimetro").innerText =
         horimetro;
-
 
     document.getElementById("combustivel").innerText =
         combustivel;
 
-
     document.getElementById("rpm").innerText =
         rpm;
 
-
     document.getElementById("sensorRPM").innerText =
         rpm + " RPM";
-
 
     let restante = 1250 - horimetro;
 
@@ -184,7 +169,6 @@ function atualizarTela() {
         restante + " horas";
 
 }
-
 
 /* =========================================
    VERIFICAR TEMPERATURA
@@ -199,7 +183,6 @@ function verificarTemperatura() {
     const statusTexto = document.getElementById("statusTexto");
 
     const statusBolinha = document.getElementById("statusBolinha");
-
 
     if (temperatura >= 100) {
 
@@ -246,7 +229,6 @@ function verificarTemperatura() {
 
 }
 
-
 /* =========================================
    ATUALIZAR GRÁFICO
 ========================================= */
@@ -260,11 +242,9 @@ function atualizarGrafico() {
         ":" +
         String(agora.getMinutes()).padStart(2, "0");
 
-
     grafico.data.labels.push(hora);
 
     grafico.data.datasets[0].data.push(temperatura);
-
 
     if (grafico.data.labels.length > 8) {
 
@@ -274,11 +254,9 @@ function atualizarGrafico() {
 
     }
 
-
     grafico.update();
 
 }
-
 
 /* =========================================
    SIMULAR ALERTA DE SEGURANÇA
@@ -294,7 +272,6 @@ function simularAlerta() {
 
 }
 
-
 /* =========================================
    REGISTRAR MANUTENÇÃO
 ========================================= */
@@ -304,7 +281,6 @@ function registrarManutencao() {
     const confirmacao = confirm(
         "Deseja registrar uma nova manutenção para o Trator TR-001?"
     );
-
 
     if (confirmacao) {
 
@@ -317,7 +293,6 @@ function registrarManutencao() {
 
 }
 
-
 /* =========================================
    ATUALIZAÇÃO AUTOMÁTICA
 ========================================= */
@@ -327,4 +302,3 @@ setInterval(function() {
     simularMonitoramento();
 
 }, 10000);
-
